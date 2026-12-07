@@ -7,6 +7,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.api.routes_flood import router as flood_router
 from backend.api.routes_state import router as state_router
 from backend.api.routes_tiles import router as tiles_router
 from backend.db.connection import check_db_available, check_redis_available
@@ -33,6 +34,7 @@ app.add_middleware(
 
 app.include_router(tiles_router)
 app.include_router(state_router)
+app.include_router(flood_router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"])

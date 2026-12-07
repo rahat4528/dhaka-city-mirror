@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { fetchHealth, fetchLiveState } from "./api/client";
+import { fetchHealth, fetchLiveState, runFloodPreview } from "./api/client";
 import { FooterAttribution } from "./components/FooterAttribution";
 import { MapCanvas } from "./components/MapCanvas";
-import type { HealthResponse, LayerVisibility, LiveStateResponse } from "./types/api";
+import type {
+  FloodPreviewResponse,
+  HealthResponse,
+  LayerVisibility,
+  LiveStateResponse,
+} from "./types/api";
 
 export const App: React.FC = () => {
   const [liveState, setLiveState] = useState<LiveStateResponse | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [floodPreview, setFloodPreview] = useState<FloodPreviewResponse | null>(null);
+  const [rainMm, setRainMm] = useState<number>(100);
   const [mapLoadMs, setMapLoadMs] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [visibility, setVisibility] = useState<LayerVisibility>({
@@ -27,6 +34,15 @@ export const App: React.FC = () => {
       })
       .catch((err: Error) => setError(err.message));
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      runFloodPreview(rainMm, 3.0, rainMm >= 100 ? 5.8 : 4.2)
+        .then(setFloodPreview)
+        .catch(() => {});
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [rainMm]);
 
   const toggleLayer = (key: keyof LayerVisibility) =>
     setVisibility((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -58,9 +74,46 @@ export const App: React.FC = () => {
       <div className="flex-1 flex relative overflow-hidden">
         <aside className="w-64 shrink-0 border-r border-slate-800 bg-[#0b1220] p-3 flex flex-col gap-3 overflow-y-auto">
           <div className="text-xs font-semibold uppercase tracking-wider text-sky-400">
-            Pilot Layer Controls (Stage 1)
+            Flood Preview &amp; Layers (Stage 2)
           </div>
-          {(["hospitals", "power", "pumps", "schools"] as const).map((layer) => (
+          <div className="p-2.5 rounded bg-[#111b2e] border border-slate-800 space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <span className="text-slate-300">Rainfall (3h)</span>
+              <span className="font-mono text-sky-300">{rainMm} mm</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={200}
+              step={10}
+              value={rainMm}
+              onChange={(e) => setRainMm(Number(e.target.value))}
+              className="w-full accent-sky-400"
+            />
+            {floodPreview && (
+              <div className="pt-1 border-t border-slate-800 space-y-0.5 text-[11px] font-mono">
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Mirpur-10 max</span>
+                  <span className="text-sky-300">
+                    {floodPreview.hotspot_max_depths_m.mirpur_10?.toFixed(2)}m
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Dhanmondi 27 max</span>
+                  <span className="text-sky-300">
+                    {floodPreview.hotspot_max_depths_m.dhanmondi_27?.toFixed(2)}m
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Flood runtime</span>
+                  <span className="text-emerald-300">
+                    {(floodPreview.elapsed_s * 1000).toFixed(0)}ms
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+          {(["flood", "hospitals", "power", "pumps", "schools"] as const).map((layer) => (
             <label
               key={layer}
               className="flex items-center justify-between text-xs px-2.5 py-2 rounded bg-[#111b2e] border border-slate-800 cursor-pointer hover:border-sky-700"
@@ -100,6 +153,7 @@ export const App: React.FC = () => {
               bbox={liveState.bbox_wsen}
               hotspots={liveState.hotspots}
               visibility={visibility}
+              floodCells={floodPreview?.peak_flood_cells ?? []}
               onMapReady={setMapLoadMs}
             />
           )}

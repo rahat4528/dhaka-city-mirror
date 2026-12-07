@@ -1,4 +1,4 @@
-import type { HealthResponse, LiveStateResponse } from "../types/api";
+import type { FloodPreviewResponse, HealthResponse, LiveStateResponse } from "../types/api";
 
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
 export const API_BASE = RAW_BASE.replace(/\/$/, "");
@@ -36,4 +36,18 @@ export async function fetchGeoLayer(layer: string): Promise<GeoFeatureCollection
   const res = await fetch(`${API_BASE}/api/geo/${layer}`);
   if (!res.ok) throw new Error(`Failed loading geo layer ${layer}: ${res.status}`);
   return (await res.json()) as GeoFeatureCollection;
+}
+
+export async function runFloodPreview(
+  rain_mm: number,
+  duration_hours: number,
+  river_level_m: number
+): Promise<FloodPreviewResponse> {
+  const res = await fetch(`${API_BASE}/api/flood/simulate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rain_mm, duration_hours, river_level_m }),
+  });
+  if (!res.ok) throw new Error(`Flood simulation failed: ${res.status}`);
+  return (await res.json()) as FloodPreviewResponse;
 }

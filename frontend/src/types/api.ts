@@ -67,6 +67,34 @@ export interface HealthResponse {
   tile_backend: string;
 }
 
+export interface FloodCellPoint {
+  lon: number;
+  lat: number;
+  depth_m: number;
+}
+
+export interface FloodPreviewResponse {
+  rain_mm: number;
+  duration_hours: number;
+  river_level_m: number;
+  elapsed_s: number;
+  mass_balance_error_m3: number;
+  backwater_efficiency: number;
+  hotspot_max_depths_m: Record<string, number>;
+  road_snapshots_summary: Record<
+    string,
+    {
+      roads_flooded: number;
+      roads_closed: number;
+      flooded_km: number;
+      closed_km: number;
+      max_road_depth_m: number;
+    }
+  >;
+  peak_flood_cells: FloodCellPoint[];
+  peak_flood_cell_count: number;
+}
+
 export interface LayerVisibility {
   flood: boolean;
   traffic: boolean;

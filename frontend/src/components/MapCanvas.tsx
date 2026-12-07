@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from "react";
+import { MapboxOverlay } from "@deck.gl/mapbox";
+import { ScatterplotLayer } from "@deck.gl/layers";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { tileUrlTemplate } from "../api/client";
-import type { HotspotMeta, LayerVisibility } from "../types/api";
+import type { FloodCellPoint, HotspotMeta, LayerVisibility } from "../types/api";
 
 interface MapCanvasProps {
   bbox: [number, number, number, number];
   hotspots: Record<string, HotspotMeta>;
   visibility: LayerVisibility;
+  floodCells?: FloodCellPoint[];
   onMapReady?: (loadMs: number) => void;
 }
 
@@ -15,10 +18,12 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
   bbox,
   hotspots,
   visibility,
+  floodCells = [],
   onMapReady,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const deckOverlayRef = useRef<MapboxOverlay | null>(null);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -167,6 +172,10 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
 
+    const overlay = new MapboxOverlay({ interleaved: false, layers: [] });
+    map.addControl(overlay as unknown as maplibregl.IControl);
+    deckOverlayRef.current = overlay;
+
     map.on("load", () => {
       const elapsed = Math.round(performance.now() - t0);
       onMapReady?.(elapsed);
@@ -222,10 +231,36 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
     mapRef.current = map;
     return () => {
+      deckOverlayRef.current = null;
       map.remove();
       mapRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const overlay = deckOverlayRef.current;
+    if (!overlay) return;
+    const layers = [];
+    if (visibility.flood && floodCells.length > 0) {
+      layers.push(
+        new ScatterplotLayer<FloodCellPoint>({
+          id: "flood-depth-gpu",
+          data: floodCells,
+          pickable: true,
+          radiusUnits: "meters",
+          getPosition: (d) => [d.lon, d.lat],
+          getRadius: (d) => Math.min(48, 28 + d.depth_m * 16),
+          getFillColor: (d) => {
+            if (d.depth_m > 0.5) return [239, 68, 68, 175]; // >0.5m critical road closure red
+            if (d.depth_m >= 0.2) return [14, 165, 233, 155]; // 0.2-0.5m flooded cyan-blue
+            return [56, 189, 248, 95]; // shallow surface ponding
+          },
+          updateTriggers: { getFillColor: [floodCells.length] },
+        })
+      );
+    }
+    overlay.setProps({ layers });
+  }, [floodCells, visibility.flood]);
 
   useEffect(() => {
     const map = mapRef.current;
