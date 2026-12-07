@@ -1,0 +1,26 @@
+{
+  "fetched_at_utc": "2026-12-07T18:20:07.651955+00:00",
+  "bbox_wsen": [
+    90.348,
+    23.72,
+    90.414,
+    23.816
+  ],
+  "source": "Copernicus DEM GLO-30 (30m) via AWS Open Data",
+  "license": "Copernicus WorldDEM-30 Open License (ESA / Airbus)",
+  "is_synthetic": false,
+  "native_shape": [
+    346,
+    238
+  ],
+  "grid_m": 50.0,
+  "rows": 214,
+  "cols": 134,
+  "cell_count": 28676,
+  "min_elevation_m": -0.01,
+  "max_elevation_m": 28.08,
+  "mean_elevation_m": 12.13,
+  "p10_elevation_m": 6.18,
+  "p90_elevation_m": 17.57,
+  "known_limitation": "30m satellite DEM exhibits 1-3m vertical error in dense urban Dhaka; documented per-hotspot elevation corrections are applied during calibration."
+}

@@ -1,0 +1,577 @@
+{
+  "source": "synthetic_dghs_ward_dengue",
+  "is_synthetic": true,
+  "seed": 42,
+  "wards": [
+    {
+      "ward_id": "W01",
+      "ward_name": "Mirpur-10 & Kazipara (DNCC W-03/14)",
+      "population": 148000,
+      "baseline_weekly_cases": 32,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 39
+        },
+        {
+          "week": 2,
+          "reported_cases": 41
+        },
+        {
+          "week": 3,
+          "reported_cases": 48
+        },
+        {
+          "week": 4,
+          "reported_cases": 47
+        },
+        {
+          "week": 5,
+          "reported_cases": 56
+        },
+        {
+          "week": 6,
+          "reported_cases": 57
+        },
+        {
+          "week": 7,
+          "reported_cases": 57
+        },
+        {
+          "week": 8,
+          "reported_cases": 50
+        },
+        {
+          "week": 9,
+          "reported_cases": 46
+        },
+        {
+          "week": 10,
+          "reported_cases": 40
+        },
+        {
+          "week": 11,
+          "reported_cases": 40
+        },
+        {
+          "week": 12,
+          "reported_cases": 32
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W02",
+      "ward_name": "Mirpur-1 & Mirpur-2 (DNCC W-07/08)",
+      "population": 124000,
+      "baseline_weekly_cases": 22,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 25
+        },
+        {
+          "week": 2,
+          "reported_cases": 36
+        },
+        {
+          "week": 3,
+          "reported_cases": 37
+        },
+        {
+          "week": 4,
+          "reported_cases": 46
+        },
+        {
+          "week": 5,
+          "reported_cases": 47
+        },
+        {
+          "week": 6,
+          "reported_cases": 50
+        },
+        {
+          "week": 7,
+          "reported_cases": 48
+        },
+        {
+          "week": 8,
+          "reported_cases": 45
+        },
+        {
+          "week": 9,
+          "reported_cases": 42
+        },
+        {
+          "week": 10,
+          "reported_cases": 36
+        },
+        {
+          "week": 11,
+          "reported_cases": 27
+        },
+        {
+          "week": 12,
+          "reported_cases": 22
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W03",
+      "ward_name": "Shewrapara & Agargaon (DNCC W-14/28)",
+      "population": 112000,
+      "baseline_weekly_cases": 21,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 23
+        },
+        {
+          "week": 2,
+          "reported_cases": 32
+        },
+        {
+          "week": 3,
+          "reported_cases": 27
+        },
+        {
+          "week": 4,
+          "reported_cases": 37
+        },
+        {
+          "week": 5,
+          "reported_cases": 39
+        },
+        {
+          "week": 6,
+          "reported_cases": 44
+        },
+        {
+          "week": 7,
+          "reported_cases": 39
+        },
+        {
+          "week": 8,
+          "reported_cases": 36
+        },
+        {
+          "week": 9,
+          "reported_cases": 38
+        },
+        {
+          "week": 10,
+          "reported_cases": 30
+        },
+        {
+          "week": 11,
+          "reported_cases": 25
+        },
+        {
+          "week": 12,
+          "reported_cases": 21
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W04",
+      "ward_name": "Shyamoli & Mohammadpur North (DNCC W-29/32)",
+      "population": 135000,
+      "baseline_weekly_cases": 28,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 33
+        },
+        {
+          "week": 2,
+          "reported_cases": 36
+        },
+        {
+          "week": 3,
+          "reported_cases": 41
+        },
+        {
+          "week": 4,
+          "reported_cases": 51
+        },
+        {
+          "week": 5,
+          "reported_cases": 49
+        },
+        {
+          "week": 6,
+          "reported_cases": 49
+        },
+        {
+          "week": 7,
+          "reported_cases": 46
+        },
+        {
+          "week": 8,
+          "reported_cases": 47
+        },
+        {
+          "week": 9,
+          "reported_cases": 40
+        },
+        {
+          "week": 10,
+          "reported_cases": 36
+        },
+        {
+          "week": 11,
+          "reported_cases": 29
+        },
+        {
+          "week": 12,
+          "reported_cases": 28
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W05",
+      "ward_name": "Sher-e-Bangla Nagar & Farmgate (DNCC W-27)",
+      "population": 98000,
+      "baseline_weekly_cases": 18,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 19
+        },
+        {
+          "week": 2,
+          "reported_cases": 27
+        },
+        {
+          "week": 3,
+          "reported_cases": 28
+        },
+        {
+          "week": 4,
+          "reported_cases": 35
+        },
+        {
+          "week": 5,
+          "reported_cases": 36
+        },
+        {
+          "week": 6,
+          "reported_cases": 35
+        },
+        {
+          "week": 7,
+          "reported_cases": 37
+        },
+        {
+          "week": 8,
+          "reported_cases": 37
+        },
+        {
+          "week": 9,
+          "reported_cases": 33
+        },
+        {
+          "week": 10,
+          "reported_cases": 22
+        },
+        {
+          "week": 11,
+          "reported_cases": 21
+        },
+        {
+          "week": 12,
+          "reported_cases": 18
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W06",
+      "ward_name": "Dhanmondi 27 & Sobhanbagh (DSCC W-15N)",
+      "population": 92000,
+      "baseline_weekly_cases": 20,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 24
+        },
+        {
+          "week": 2,
+          "reported_cases": 23
+        },
+        {
+          "week": 3,
+          "reported_cases": 27
+        },
+        {
+          "week": 4,
+          "reported_cases": 29
+        },
+        {
+          "week": 5,
+          "reported_cases": 34
+        },
+        {
+          "week": 6,
+          "reported_cases": 36
+        },
+        {
+          "week": 7,
+          "reported_cases": 29
+        },
+        {
+          "week": 8,
+          "reported_cases": 30
+        },
+        {
+          "week": 9,
+          "reported_cases": 23
+        },
+        {
+          "week": 10,
+          "reported_cases": 18
+        },
+        {
+          "week": 11,
+          "reported_cases": 23
+        },
+        {
+          "week": 12,
+          "reported_cases": 20
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W07",
+      "ward_name": "Dhanmondi Lake & Jigatola (DSCC W-15S)",
+      "population": 106000,
+      "baseline_weekly_cases": 20,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 25
+        },
+        {
+          "week": 2,
+          "reported_cases": 33
+        },
+        {
+          "week": 3,
+          "reported_cases": 27
+        },
+        {
+          "week": 4,
+          "reported_cases": 29
+        },
+        {
+          "week": 5,
+          "reported_cases": 34
+        },
+        {
+          "week": 6,
+          "reported_cases": 31
+        },
+        {
+          "week": 7,
+          "reported_cases": 35
+        },
+        {
+          "week": 8,
+          "reported_cases": 37
+        },
+        {
+          "week": 9,
+          "reported_cases": 33
+        },
+        {
+          "week": 10,
+          "reported_cases": 31
+        },
+        {
+          "week": 11,
+          "reported_cases": 25
+        },
+        {
+          "week": 12,
+          "reported_cases": 20
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W08",
+      "ward_name": "Kalabagan & Green Road (DSCC W-16/17)",
+      "population": 118000,
+      "baseline_weekly_cases": 24,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 27
+        },
+        {
+          "week": 2,
+          "reported_cases": 34
+        },
+        {
+          "week": 3,
+          "reported_cases": 33
+        },
+        {
+          "week": 4,
+          "reported_cases": 32
+        },
+        {
+          "week": 5,
+          "reported_cases": 45
+        },
+        {
+          "week": 6,
+          "reported_cases": 45
+        },
+        {
+          "week": 7,
+          "reported_cases": 48
+        },
+        {
+          "week": 8,
+          "reported_cases": 43
+        },
+        {
+          "week": 9,
+          "reported_cases": 38
+        },
+        {
+          "week": 10,
+          "reported_cases": 32
+        },
+        {
+          "week": 11,
+          "reported_cases": 26
+        },
+        {
+          "week": 12,
+          "reported_cases": 24
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W09",
+      "ward_name": "New Market, Nilkhet & DMCH (DSCC W-18/21)",
+      "population": 129000,
+      "baseline_weekly_cases": 26,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 34
+        },
+        {
+          "week": 2,
+          "reported_cases": 37
+        },
+        {
+          "week": 3,
+          "reported_cases": 44
+        },
+        {
+          "week": 4,
+          "reported_cases": 45
+        },
+        {
+          "week": 5,
+          "reported_cases": 45
+        },
+        {
+          "week": 6,
+          "reported_cases": 52
+        },
+        {
+          "week": 7,
+          "reported_cases": 51
+        },
+        {
+          "week": 8,
+          "reported_cases": 45
+        },
+        {
+          "week": 9,
+          "reported_cases": 42
+        },
+        {
+          "week": 10,
+          "reported_cases": 38
+        },
+        {
+          "week": 11,
+          "reported_cases": 30
+        },
+        {
+          "week": 12,
+          "reported_cases": 26
+        }
+      ],
+      "is_synthetic": true
+    },
+    {
+      "ward_id": "W10",
+      "ward_name": "Shahbagh, Kakrail & Shantinagar (DSCC W-13/20)",
+      "population": 94000,
+      "baseline_weekly_cases": 21,
+      "history_12w": [
+        {
+          "week": 1,
+          "reported_cases": 20
+        },
+        {
+          "week": 2,
+          "reported_cases": 25
+        },
+        {
+          "week": 3,
+          "reported_cases": 33
+        },
+        {
+          "week": 4,
+          "reported_cases": 35
+        },
+        {
+          "week": 5,
+          "reported_cases": 36
+        },
+        {
+          "week": 6,
+          "reported_cases": 38
+        },
+        {
+          "week": 7,
+          "reported_cases": 33
+        },
+        {
+          "week": 8,
+          "reported_cases": 29
+        },
+        {
+          "week": 9,
+          "reported_cases": 29
+        },
+        {
+          "week": 10,
+          "reported_cases": 26
+        },
+        {
+          "week": 11,
+          "reported_cases": 25
+        },
+        {
+          "week": 12,
+          "reported_cases": 21
+        }
+      ],
+      "is_synthetic": true
+    }
+  ]
+}

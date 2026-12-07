@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #060a12;
+  color: #e2e8f0;
+}
+
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+.maplibregl-popup-content {
+  background: rgba(12, 19, 34, 0.96) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #1e3a5f !important;
+  border-radius: 6px !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(12, 19, 34, 0.96) !important;
+}
+
+/* Crisp thin scrollbars for command panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080d18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f3252;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4b7a;
+}

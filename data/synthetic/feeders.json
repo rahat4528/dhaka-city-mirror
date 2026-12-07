@@ -1,0 +1,160 @@
+{
+  "source": "synthetic_feeder_topology",
+  "is_synthetic": true,
+  "seed": 42,
+  "total_pilot_population": 1156000,
+  "substation_population": {
+    "SUB_KZP_01": 68005,
+    "SUB_MPR_02": 224878,
+    "SUB_AGR_03": 80034,
+    "SUB_SHY_04": 204728,
+    "SUB_DHN_05": 195342,
+    "SUB_KLB_06": 93325,
+    "SUB_DMC_07": 63701,
+    "SUB_OSM_01": 71914,
+    "SUB_OSM_02": 2606,
+    "SUB_OSM_03": 137922,
+    "SUB_OSM_04": 13545
+  },
+  "ward_feeder_breakdown": {
+    "W01": {
+      "SUB_KZP_01": 47360,
+      "SUB_MPR_02": 100640
+    },
+    "W02": {
+      "SUB_MPR_02": 123253,
+      "SUB_OSM_02": 747
+    },
+    "W03": {
+      "SUB_KZP_01": 19879,
+      "SUB_AGR_03": 78061,
+      "SUB_SHY_04": 9697,
+      "SUB_OSM_03": 4363
+    },
+    "W04": {
+      "SUB_KZP_01": 766,
+      "SUB_MPR_02": 985,
+      "SUB_SHY_04": 130405,
+      "SUB_DHN_05": 985,
+      "SUB_OSM_02": 1859
+    },
+    "W05": {
+      "SUB_AGR_03": 1973,
+      "SUB_SHY_04": 29378,
+      "SUB_DHN_05": 42752,
+      "SUB_KLB_06": 5481,
+      "SUB_OSM_03": 18416
+    },
+    "W06": {
+      "SUB_SHY_04": 35248,
+      "SUB_DHN_05": 54535,
+      "SUB_KLB_06": 2217
+    },
+    "W07": {
+      "SUB_DHN_05": 93650,
+      "SUB_KLB_06": 1029,
+      "SUB_OSM_04": 11321
+    },
+    "W08": {
+      "SUB_DHN_05": 3420,
+      "SUB_KLB_06": 78667,
+      "SUB_DMC_07": 11116,
+      "SUB_OSM_03": 24797
+    },
+    "W09": {
+      "SUB_KLB_06": 5931,
+      "SUB_DMC_07": 48931,
+      "SUB_OSM_01": 71914,
+      "SUB_OSM_04": 2224
+    },
+    "W10": {
+      "SUB_DMC_07": 3654,
+      "SUB_OSM_03": 90346
+    }
+  },
+  "substation_hospitals": {
+    "SUB_KZP_01": [],
+    "SUB_MPR_02": [],
+    "SUB_AGR_03": [
+      "HOSP_0076",
+      "HOSP_0119",
+      "HOSP_0130",
+      "HOSP_0223"
+    ],
+    "SUB_SHY_04": [
+      "HOSP_0069",
+      "HOSP_0078",
+      "HOSP_0184"
+    ],
+    "SUB_DHN_05": [
+      "HOSP_0006",
+      "HOSP_0022",
+      "HOSP_0142",
+      "HOSP_0198",
+      "HOSP_0212"
+    ],
+    "SUB_KLB_06": [
+      "HOSP_0047",
+      "HOSP_0050",
+      "HOSP_0104",
+      "HOSP_0113",
+      "HOSP_0114",
+      "HOSP_0116"
+    ],
+    "SUB_DMC_07": [
+      "HOSP_0102",
+      "HOSP_0103",
+      "HOSP_0108"
+    ],
+    "SUB_OSM_01": [],
+    "SUB_OSM_02": [
+      "HOSP_0088",
+      "HOSP_0169"
+    ],
+    "SUB_OSM_03": [
+      "HOSP_0004",
+      "HOSP_0005",
+      "HOSP_0125",
+      "HOSP_0146",
+      "HOSP_0225"
+    ],
+    "SUB_OSM_04": []
+  },
+  "substation_pumps": {
+    "SUB_KZP_01": [
+      "PMP_MIRPUR10",
+      "PMP_AGARGAON"
+    ],
+    "SUB_MPR_02": [
+      "PMP_KALLYANPUR"
+    ],
+    "SUB_AGR_03": [],
+    "SUB_SHY_04": [],
+    "SUB_DHN_05": [
+      "PMP_DHANMONDI27"
+    ],
+    "SUB_KLB_06": [
+      "PMP_KALABAGAN"
+    ],
+    "SUB_DMC_07": [
+      "PMP_SHANTINAGAR"
+    ],
+    "SUB_OSM_01": [],
+    "SUB_OSM_02": [],
+    "SUB_OSM_03": [],
+    "SUB_OSM_04": []
+  },
+  "substation_building_counts": {
+    "SUB_KZP_01": 425,
+    "SUB_MPR_02": 257,
+    "SUB_AGR_03": 170,
+    "SUB_SHY_04": 1505,
+    "SUB_DHN_05": 545,
+    "SUB_KLB_06": 136,
+    "SUB_DMC_07": 123,
+    "SUB_OSM_01": 97,
+    "SUB_OSM_02": 18,
+    "SUB_OSM_03": 1210,
+    "SUB_OSM_04": 14
+  }
+}

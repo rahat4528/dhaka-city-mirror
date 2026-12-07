@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-07T18:20:09.440959+00:00",
+  "seed": 42,
+  "wards": 10,
+  "substations": 11,
+  "pumps": 6,
+  "hospitals": 28,
+  "buildings": 4500,
+  "total_population": 1156000,
+  "substation_population": {
+    "SUB_KZP_01": 68005,
+    "SUB_MPR_02": 224878,
+    "SUB_AGR_03": 80034,
+    "SUB_SHY_04": 204728,
+    "SUB_DHN_05": 195342,
+    "SUB_KLB_06": 93325,
+    "SUB_DMC_07": 63701,
+    "SUB_OSM_01": 71914,
+    "SUB_OSM_02": 2606,
+    "SUB_OSM_03": 137922,
+    "SUB_OSM_04": 13545
+  },
+  "load_history_rows": 7920
+}

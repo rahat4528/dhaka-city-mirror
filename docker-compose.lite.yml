@@ -1,0 +1,54 @@
+# Fallback Ladder (Section 7): Lightweight Compose for slow/low-RAM demo laptops.
+# Omits PostgreSQL, Redis, and the SUMO worker — serves precomputed caches & local MVT tiles directly.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: dcm-backend-lite
+    restart: unless-stopped
+    environment:
+      OFFLINE_MODE: "true"
+      ALLOW_LOCAL_FALLBACK: "true"
+      TRAFFIC_ENGINE: "surrogate"
+      SUMO_AGENT_COUNT: "5000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: "1.0"
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: dcm-frontend-lite
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

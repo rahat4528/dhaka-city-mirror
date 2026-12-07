@@ -1,0 +1,143 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16
+    container_name: dcm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dhaka_mirror}
+      POSTGRES_USER: ${POSTGRES_USER:-dhaka}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dhaka_mirror_secret}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/home/postgres/pgdata/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+          cpus: "1.5"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dhaka} -d ${POSTGRES_DB:-dhaka_mirror}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: dcm-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: dcm-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-dhaka_mirror}
+      POSTGRES_USER: ${POSTGRES_USER:-dhaka}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dhaka_mirror_secret}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-dhaka}:${POSTGRES_PASSWORD:-dhaka_mirror_secret}@db:5432/${POSTGRES_DB:-dhaka_mirror}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_URL: redis://redis:6379/0
+      OFFLINE_MODE: "true"
+      ALLOW_LOCAL_FALLBACK: "true"
+      TRAFFIC_ENGINE: ${TRAFFIC_ENGINE:-auto}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+          cpus: "1.5"
+    command: >
+      sh -c "python -m backend.db.load_seed &&
+             uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  simulation-worker:
+    build:
+      context: .
+      dockerfile: simulation/Dockerfile
+    container_name: dcm-simulation-worker
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-dhaka}:${POSTGRES_PASSWORD:-dhaka_mirror_secret}@db:5432/${POSTGRES_DB:-dhaka_mirror}
+      REDIS_URL: redis://redis:6379/0
+      OFFLINE_MODE: "true"
+      TRAFFIC_ENGINE: ${TRAFFIC_ENGINE:-auto}
+      ENABLE_SUMO_LIVE: "true"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    deploy:
+      resources:
+        limits:
+          memory: 2048M
+          cpus: "2.0"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import redis, os; r=redis.Redis.from_url(os.environ['REDIS_URL']); r.ping()\""]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    command: ["python", "-m", "backend.services.worker"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: dcm-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

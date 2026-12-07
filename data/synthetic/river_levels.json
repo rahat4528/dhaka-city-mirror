@@ -1,0 +1,155 @@
+{
+  "source": "synthetic_bwdb_profile",
+  "is_synthetic": true,
+  "seed": 42,
+  "station_names": [
+    "Buriganga (Mill Barrack)",
+    "Turag (Mirpur Bridge)"
+  ],
+  "hourly_baseline": [
+    {
+      "hour": 0,
+      "buriganga_m_pwd": 3.91,
+      "turag_m_pwd": 3.79,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 1,
+      "buriganga_m_pwd": 4.0,
+      "turag_m_pwd": 3.82,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 2,
+      "buriganga_m_pwd": 4.02,
+      "turag_m_pwd": 3.89,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 3,
+      "buriganga_m_pwd": 4.22,
+      "turag_m_pwd": 4.07,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 4,
+      "buriganga_m_pwd": 4.37,
+      "turag_m_pwd": 4.13,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 5,
+      "buriganga_m_pwd": 4.43,
+      "turag_m_pwd": 4.32,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 6,
+      "buriganga_m_pwd": 4.47,
+      "turag_m_pwd": 4.27,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 7,
+      "buriganga_m_pwd": 4.45,
+      "turag_m_pwd": 4.28,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 8,
+      "buriganga_m_pwd": 4.38,
+      "turag_m_pwd": 4.17,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 9,
+      "buriganga_m_pwd": 4.21,
+      "turag_m_pwd": 4.07,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 10,
+      "buriganga_m_pwd": 4.07,
+      "turag_m_pwd": 3.92,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 11,
+      "buriganga_m_pwd": 4.03,
+      "turag_m_pwd": 3.85,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 12,
+      "buriganga_m_pwd": 3.91,
+      "turag_m_pwd": 3.81,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 13,
+      "buriganga_m_pwd": 3.94,
+      "turag_m_pwd": 3.84,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 14,
+      "buriganga_m_pwd": 4.0,
+      "turag_m_pwd": 3.93,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 15,
+      "buriganga_m_pwd": 4.16,
+      "turag_m_pwd": 4.0,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 16,
+      "buriganga_m_pwd": 4.26,
+      "turag_m_pwd": 4.15,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 17,
+      "buriganga_m_pwd": 4.4,
+      "turag_m_pwd": 4.19,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 18,
+      "buriganga_m_pwd": 4.5,
+      "turag_m_pwd": 4.26,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 19,
+      "buriganga_m_pwd": 4.5,
+      "turag_m_pwd": 4.2,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 20,
+      "buriganga_m_pwd": 4.39,
+      "turag_m_pwd": 4.26,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 21,
+      "buriganga_m_pwd": 4.28,
+      "turag_m_pwd": 4.14,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 22,
+      "buriganga_m_pwd": 4.12,
+      "turag_m_pwd": 4.01,
+      "danger_level_m_pwd": 6.0
+    },
+    {
+      "hour": 23,
+      "buriganga_m_pwd": 4.02,
+      "turag_m_pwd": 3.9,
+      "danger_level_m_pwd": 6.0
+    }
+  ]
+}

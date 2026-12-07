@@ -1,0 +1,20 @@
+{
+  "fetched_at_utc": "2026-12-07T18:18:43.050844+00:00",
+  "bbox_wsen": [
+    90.348,
+    23.72,
+    90.414,
+    23.816
+  ],
+  "attribution": "\u00a9 OpenStreetMap contributors (ODbL)",
+  "counts": {
+    "road_nodes": 11708,
+    "road_segments": 28296,
+    "total_road_km": 2089.22,
+    "hospitals": 28,
+    "schools": 80,
+    "substations_osm": 10,
+    "drainage_osm": 646,
+    "buildings_sampled": 4500
+  }
+}

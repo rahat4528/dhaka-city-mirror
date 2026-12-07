@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary scratch & redundant large GeoJSON duplicates (authoritative GeoParquet files stay committed!)
+data/osm/_osmnx_http_cache/
+data/osm/roads.geojson
+data/seed/roads.geojson
+simulation/sumo_tmp/
+*.sumocfg.tmp

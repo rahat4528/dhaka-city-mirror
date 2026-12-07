@@ -1,0 +1,57 @@
+{
+  "_comment": "Documented physical & engineering calibration parameters for Dhaka City Mirror. All values stay within plausible ranges and are tuned by simulation/calibrate_demo.py.",
+  "model_version": "1.0.0",
+  "runoff_coefficient_urban": 0.86,
+  "base_drain_capacity_mm_hr": 14.0,
+  "d8_flow_fraction_per_step": 0.42,
+  "hyetograph_peak_position": 0.45,
+  "hyetograph_peak_sharpness": 2.2,
+  "elevation_corrections_m": {
+    "mirpur_10": {
+      "lat": 23.8069,
+      "lon": 90.3687,
+      "radius_m": 520.0,
+      "delta_m": -2.4,
+      "reason": "30m DEM canopy/building bias over Mirpur-10 Circle low-lying basin"
+    },
+    "dhanmondi_27": {
+      "lat": 23.7565,
+      "lon": 90.3750,
+      "radius_m": 460.0,
+      "delta_m": -2.2,
+      "reason": "30m DEM roof-elevation overestimate along Road 27 stormwater depression"
+    },
+    "shantinagar": {
+      "lat": 23.7382,
+      "lon": 90.4115,
+      "radius_m": 380.0,
+      "delta_m": -1.9,
+      "reason": "30m DEM urban vertical error over Shantinagar historic waterlogging bowl"
+    },
+    "kazipara_substation_basin": {
+      "lat": 23.7975,
+      "lon": 90.3728,
+      "radius_m": 360.0,
+      "delta_m": -2.3,
+      "reason": "Low-lying Rokeya Sarani drain outfall adjacent to DESCO Mirpur-Kazipara 33/11kV substation"
+    }
+  },
+  "substation_plinth_offset_m": 0.08,
+  "pump_drainage_boost_mm_hr": 38.0,
+  "mobile_pump_boost_per_1000m3h_mm_hr": 22.0,
+  "pump_service_radius_m": 650.0,
+  "feeder_primary_substation_pop_share": 0.32,
+  "traffic_evening_peak_vc_ratio": 0.82,
+  "traffic_ambulance_speed_advantage": 1.32,
+  "traffic_congestion_spillover_factor": 1.45,
+  "traffic_early_diversion_benefit_factor": 0.72,
+  "plausible_ranges": {
+    "runoff_coefficient_urban": [0.70, 0.92],
+    "base_drain_capacity_mm_hr": [8.0, 24.0],
+    "d8_flow_fraction_per_step": [0.15, 0.55],
+    "elevation_correction_delta_m": [-3.0, 0.0],
+    "pump_drainage_boost_mm_hr": [20.0, 60.0],
+    "traffic_evening_peak_vc_ratio": [0.65, 1.05],
+    "traffic_congestion_spillover_factor": [1.10, 2.20]
+  }
+}
