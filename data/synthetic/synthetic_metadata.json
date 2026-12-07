@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T18:20:09.440959+00:00",
+  "generated_at_utc": "2026-12-07T18:34:59.793138+00:00",
   "seed": 42,
   "wards": 10,
   "substations": 11,
@@ -8,8 +8,8 @@
   "buildings": 4500,
   "total_population": 1156000,
   "substation_population": {
-    "SUB_KZP_01": 68005,
-    "SUB_MPR_02": 224878,
+    "SUB_KZP_01": 57645,
+    "SUB_MPR_02": 235238,
     "SUB_AGR_03": 80034,
     "SUB_SHY_04": 204728,
     "SUB_DHN_05": 195342,

@@ -111,10 +111,10 @@ class Settings(BaseSettings):
     impact_weight_travel_increase: float = 0.25
     impact_weight_unreachable_hospitals: float = 0.25
     impact_weight_power_outage: float = 0.20
-    impact_ref_flooded_km: float = 40.0
-    impact_ref_travel_increase_pct: float = 180.0
-    impact_ref_unreachable_hospitals: float = 4.0
-    impact_ref_power_outage_people: float = 100000.0
+    impact_ref_flooded_km: float = 350.0
+    impact_ref_travel_increase_pct: float = 250.0
+    impact_ref_unreachable_hospitals: float = 5.0
+    impact_ref_power_outage_people: float = 90000.0
 
     # Dengue SEIR-style breeding risk thresholds
     dengue_lag_days_min: int = 7

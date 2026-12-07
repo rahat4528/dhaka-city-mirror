@@ -1,0 +1,14 @@
+{
+  "scenario_key": "rain_150mm",
+  "engine": "eclipse_sumo_traci",
+  "agents_configured": 6000,
+  "agents_departed": 4564,
+  "agents_arrived": 1747,
+  "sim_steps": 240,
+  "flooded_edges_penalized": 520,
+  "closed_edges_blocked": 1133,
+  "mean_network_speed_kmh": 8.48,
+  "mean_ambulance_speed_kmh": 10.01,
+  "runtime_s": 6.66,
+  "is_synthetic_demand": true
+}

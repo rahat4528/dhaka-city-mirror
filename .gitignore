@@ -19,9 +19,10 @@ frontend/.vite/
 Thumbs.db
 *.log
 
-# Temporary scratch & redundant large GeoJSON duplicates (authoritative GeoParquet files stay committed!)
+# Temporary scratch & redundant large GeoJSON duplicates (authoritative GeoParquet & cache JSONs stay committed!)
 data/osm/_osmnx_http_cache/
 data/osm/roads.geojson
 data/seed/roads.geojson
+data/cache/sumo_network/
 simulation/sumo_tmp/
 *.sumocfg.tmp

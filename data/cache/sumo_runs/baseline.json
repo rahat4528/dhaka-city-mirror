@@ -1,0 +1,14 @@
+{
+  "scenario_key": "baseline",
+  "engine": "eclipse_sumo_traci",
+  "agents_configured": 6000,
+  "agents_departed": 5944,
+  "agents_arrived": 4413,
+  "sim_steps": 240,
+  "flooded_edges_penalized": 0,
+  "closed_edges_blocked": 0,
+  "mean_network_speed_kmh": 19.66,
+  "mean_ambulance_speed_kmh": 22.8,
+  "runtime_s": 7.12,
+  "is_synthetic_demand": true
+}
