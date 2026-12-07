@@ -1,4 +1,10 @@
-import type { FloodPreviewResponse, HealthResponse, LiveStateResponse } from "../types/api";
+import type {
+  ComparisonResponse,
+  HealthResponse,
+  LiveStateResponse,
+  ScenarioRequest,
+  ScenarioResult,
+} from "../types/api";
 
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
 export const API_BASE = RAW_BASE.replace(/\/$/, "");
@@ -20,34 +26,28 @@ export async function fetchLiveState(): Promise<LiveStateResponse> {
   return (await res.json()) as LiveStateResponse;
 }
 
-export interface GeoFeatureCollection {
-  type: "FeatureCollection";
-  features: Array<{
-    type: "Feature";
-    properties: Record<string, unknown>;
-    geometry: {
-      type: string;
-      coordinates: unknown;
-    };
-  }>;
-}
-
-export async function fetchGeoLayer(layer: string): Promise<GeoFeatureCollection> {
-  const res = await fetch(`${API_BASE}/api/geo/${layer}`);
-  if (!res.ok) throw new Error(`Failed loading geo layer ${layer}: ${res.status}`);
-  return (await res.json()) as GeoFeatureCollection;
-}
-
-export async function runFloodPreview(
-  rain_mm: number,
-  duration_hours: number,
-  river_level_m: number
-): Promise<FloodPreviewResponse> {
-  const res = await fetch(`${API_BASE}/api/flood/simulate`, {
+export async function runScenarioApi(req: ScenarioRequest): Promise<ScenarioResult> {
+  const res = await fetch(`${API_BASE}/api/scenario/run`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ rain_mm, duration_hours, river_level_m }),
+    body: JSON.stringify(req),
   });
-  if (!res.ok) throw new Error(`Flood simulation failed: ${res.status}`);
-  return (await res.json()) as FloodPreviewResponse;
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Scenario run failed (${res.status}): ${text}`);
+  }
+  return (await res.json()) as ScenarioResult;
+}
+
+export async function compareScenariosApi(
+  baselineId: string,
+  scenarioId: string
+): Promise<ComparisonResponse> {
+  const params = new URLSearchParams({
+    baseline_id: baselineId,
+    scenario_id: scenarioId,
+  });
+  const res = await fetch(`${API_BASE}/api/compare?${params.toString()}`);
+  if (!res.ok) throw new Error(`Comparison failed: ${res.status}`);
+  return (await res.json()) as ComparisonResponse;
 }

@@ -9,7 +9,7 @@ It enables city officials (DNCC/DSCC, Dhaka WASA, BWDB, Traffic Police, Hospital
 - [x] **Stage 1**: Pilot bounding box config, real OSM / 30m DEM / Open-Meteo ingestion, seeded synthetic generators, PostGIS + TimescaleDB schema & seed loader, self-hosted MVT vector tiles, and dark MapLibre basemap.
 - [x] **Stage 2**: 50m vectorised NumPy flood model, flood API, and live flood map layer.
 - [x] **Stage 3**: SUMO TraCI + NetworkX BPR traffic engine, LightGBM + rule-based power model, dengue SEIR model, 10-min feedback coupling engine, and counterfactual recommendations.
-- [ ] **Stage 4**: Command-centre React + MapLibre + deck.gl UI with cascade panel, comparison mode, and 30+ fps timeline scrubber.
+- [x] **Stage 4**: Command-centre React + MapLibre + deck.gl UI with cascade panel, comparison mode, and 30+ fps timeline scrubber.
 - [ ] **Stage 5**: Calibration (`calibrate_demo.py`), offline cache precomputation, performance benchmark, and full demo documentation.
 
 ## Attribution & Data Credits
