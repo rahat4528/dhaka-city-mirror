@@ -4,8 +4,8 @@
   "seed": 42,
   "total_pilot_population": 1156000,
   "substation_population": {
-    "SUB_KZP_01": 57645,
-    "SUB_MPR_02": 235238,
+    "SUB_KZP_01": 47285,
+    "SUB_MPR_02": 245598,
     "SUB_AGR_03": 80034,
     "SUB_SHY_04": 204728,
     "SUB_DHN_05": 195342,
@@ -18,8 +18,8 @@
   },
   "ward_feeder_breakdown": {
     "W01": {
-      "SUB_KZP_01": 37000,
-      "SUB_MPR_02": 111000
+      "SUB_KZP_01": 26640,
+      "SUB_MPR_02": 121360
     },
     "W02": {
       "SUB_MPR_02": 123253,

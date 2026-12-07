@@ -1,0 +1,111 @@
+{
+  "targets": {
+    "baseline_mirpur_dmch_eta_min": 35.0,
+    "storm_100mm_mirpur_dmch_eta_min": 95.0,
+    "storm_100mm_unreachable_hospitals": 2,
+    "storm_100mm_substations_down": 1,
+    "storm_100mm_people_without_power": 48000,
+    "mitigated_impact_drop_pct": 40.0
+  },
+  "achieved": {
+    "loss": 55.41,
+    "baseline_eta_min": 36.7,
+    "storm_eta_min": 90.0,
+    "storm_unreachable_hospitals": 6,
+    "storm_substations_down": 1,
+    "storm_people_without_power": 47285,
+    "storm_pumps_stopped": 2,
+    "storm_feedback_extra_cm": 20.6,
+    "storm_mirpur10_m": 0.738,
+    "storm_dhanmondi27_m": 0.493,
+    "storm_impact_index": 91.64,
+    "mitigated_impact_index": 52.59,
+    "mitigated_eta_min": 57.0,
+    "mitigated_substations_down": 0,
+    "mitigated_people_without_power": 0,
+    "mitigated_impact_drop_pct": 42.6
+  },
+  "calibrated_parameters": {
+    "runoff_coefficient_urban": 0.86,
+    "base_drain_capacity_mm_hr": 15.0,
+    "d8_flow_fraction_per_step": 0.46,
+    "feeder_primary_substation_pop_share": 0.18,
+    "traffic_urban_friction_factor": 0.33,
+    "traffic_congestion_spillover_factor": 1.35,
+    "traffic_early_diversion_benefit_factor": 0.56,
+    "pump_drainage_boost_mm_hr": 32.0,
+    "mobile_pump_boost_per_1000m3h_mm_hr": 32.0
+  },
+  "precomputed_offline_scenarios": [
+    {
+      "key": "baseline",
+      "scenario_id": "17d560ed0982",
+      "name": "Baseline (6 PM Dry)",
+      "impact_index": 0.0,
+      "mirpur_to_dmch_eta_min": 36.7,
+      "unreachable_hospitals": 0,
+      "substations_down": 0,
+      "people_without_power": 0,
+      "pumps_stopped": 0,
+      "feedback_extra_depth_cm": 0.0,
+      "flooded_road_km": 0.0,
+      "traffic_engine": "sumo_traci_cached + networkx_bpr"
+    },
+    {
+      "key": "rain_50mm",
+      "scenario_id": "09ecf27fd93a",
+      "name": "Moderate Monsoon (50mm / 3h)",
+      "impact_index": 2.73,
+      "mirpur_to_dmch_eta_min": 36.5,
+      "unreachable_hospitals": 0,
+      "substations_down": 0,
+      "people_without_power": 0,
+      "pumps_stopped": 0,
+      "feedback_extra_depth_cm": 0.0,
+      "flooded_road_km": 26.28,
+      "traffic_engine": "sumo_traci_cached + networkx_bpr"
+    },
+    {
+      "key": "rain_100mm",
+      "scenario_id": "f956ac7d11d8",
+      "name": "Cloudburst 100mm / 3h (Demo)",
+      "impact_index": 91.64,
+      "mirpur_to_dmch_eta_min": 90.0,
+      "unreachable_hospitals": 6,
+      "substations_down": 1,
+      "people_without_power": 47285,
+      "pumps_stopped": 2,
+      "feedback_extra_depth_cm": 20.6,
+      "flooded_road_km": 377.41,
+      "traffic_engine": "sumo_traci_cached + networkx_bpr"
+    },
+    {
+      "key": "rain_150mm",
+      "scenario_id": "b2d92e62f1f1",
+      "name": "Extreme Deluge (150mm / 3h)",
+      "impact_index": 100.0,
+      "mirpur_to_dmch_eta_min": 135.0,
+      "unreachable_hospitals": 20,
+      "substations_down": 7,
+      "people_without_power": 842113,
+      "pumps_stopped": 5,
+      "feedback_extra_depth_cm": 30.9,
+      "flooded_road_km": 561.01,
+      "traffic_engine": "sumo_traci_cached + networkx_bpr"
+    },
+    {
+      "key": "mitigated_100mm",
+      "scenario_id": "7f1dcce10f5f",
+      "name": "Mitigated 100mm (Pre-deploy Pumps + Early Diversion)",
+      "impact_index": 52.59,
+      "mirpur_to_dmch_eta_min": 57.0,
+      "unreachable_hospitals": 3,
+      "substations_down": 0,
+      "people_without_power": 0,
+      "pumps_stopped": 0,
+      "feedback_extra_depth_cm": 0.0,
+      "flooded_road_km": 314.77,
+      "traffic_engine": "networkx_bpr_surrogate (SUMO-calibrated)"
+    }
+  ]
+}

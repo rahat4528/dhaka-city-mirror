@@ -206,19 +206,30 @@ class TrafficModel:
         self.node_lons_arr = np.array([node_coords[n][0] for n in self.node_ids_arr], dtype=np.float64)
         self.node_lats_arr = np.array([node_coords[n][1] for n in self.node_ids_arr], dtype=np.float64)
 
-        # Pre-snap zone origins & all hospitals to nearest OSM graph node
+        # Also index arterial road nodes so emergency dispatch & hospital gates snap to main access roads
+        art_node_set: set[int] = set()
+        for idx in self.arterial_indices:
+            art_node_set.add(int(self.road_u[idx]))
+            art_node_set.add(int(self.road_v[idx]))
+        self.art_node_ids = np.array(sorted(art_node_set), dtype=np.int64)
+        self.art_node_lons = np.array([node_coords[n][0] for n in self.art_node_ids], dtype=np.float64)
+        self.art_node_lats = np.array([node_coords[n][1] for n in self.art_node_ids], dtype=np.float64)
+
+        # Pre-snap zone origins & all hospitals to nearest arterial access node
         self.zone_nodes: dict[str, int] = {
-            k: self._nearest_node(lat, lon) for k, (lat, lon) in PILOT_OD_ZONES.items()
+            k: self._nearest_arterial_node(lat, lon) for k, (lat, lon) in PILOT_OD_ZONES.items()
         }
-        self.mirpur_origin_node = self._nearest_node(
+        self.mirpur_origin_node = self._nearest_arterial_node(
             DEMO_AMBULANCE_ORIGIN["lat"], DEMO_AMBULANCE_ORIGIN["lon"]
         )
-        self.dmch_dest_node = self._nearest_node(
+        self.dmch_dest_node = self._nearest_arterial_node(
             DEMO_AMBULANCE_DESTINATION["lat"], DEMO_AMBULANCE_DESTINATION["lon"]
         )
-        self.hospital_nodes: dict[str, int] = {}
+        self.hospital_nodes: dict[str, list[int]] = {}
         for h in self.hospitals_meta:
-            self.hospital_nodes[str(h["id"])] = self._nearest_node(float(h["lat"]), float(h["lon"]))
+            self.hospital_nodes[str(h["id"])] = self._nearest_arterial_nodes(
+                float(h["lat"]), float(h["lon"]), k=4
+            )
 
         # Precompute total road length per ward for spillover calculation
         self.ward_total_road_m: dict[str, float] = {}
@@ -230,6 +241,20 @@ class TrafficModel:
     def _nearest_node(self, lat: float, lon: float) -> int:
         d2 = (self.node_lats_arr - lat) ** 2 + (self.node_lons_arr - lon) ** 2
         return int(self.node_ids_arr[int(np.argmin(d2))])
+
+    def _nearest_arterial_node(self, lat: float, lon: float) -> int:
+        """Snap to nearest arterial access road node (within ~400m) for realistic ambulance gate routing."""
+        return self._nearest_arterial_nodes(lat, lon, k=1)[0]
+
+    def _nearest_arterial_nodes(self, lat: float, lon: float, k: int = 4) -> list[int]:
+        """Return up to k nearest arterial access nodes within ~400m (models multi-gate hospital campuses)."""
+        if len(self.art_node_ids) > 0:
+            d2 = (self.art_node_lats - lat) ** 2 + (self.art_node_lons - lon) ** 2
+            order = np.argsort(d2)[: max(k, 1)]
+            valid = [int(self.art_node_ids[i]) for i in order if float(d2[i]) <= (0.0040**2)]
+            if valid:
+                return valid
+        return [self._nearest_node(lat, lon)]
 
     def _load_sumo_cache(self) -> None:
         self.sumo_runs: dict[str, dict[str, Any]] = {}
@@ -399,7 +424,10 @@ class TrafficModel:
         G_active.add_weighted_edges_from(active_edges)
 
         # 3. Route Mirpur-10 -> DMCH Ambulance + major O-D corridors
-        amb_adv = float(self.calibration.get("traffic_ambulance_speed_advantage", 1.32))
+        amb_adv = float(self.calibration.get("traffic_ambulance_speed_advantage", 1.25))
+        if early_diversion:
+            # Proactive DMP emergency corridor lane boosts ambulance clearance speed
+            amb_adv = amb_adv * 1.24
         corridor_etas: list[dict[str, Any]] = []
         valid_corridor_mins: list[float] = []
 
@@ -476,29 +504,35 @@ class TrafficModel:
 
         for h in self.hospitals_meta:
             hid = str(h["id"])
-            hnode = self.hospital_nodes[hid]
+            hnodes = self.hospital_nodes[hid]
             hward = str(h["ward"])
             hname_low = str(h["name"]).lower()
-            # Evaluate primary serving dispatch hub (Mirpur->DMCH for main DMCH referral; local hub for others)
-            if "dhaka medical college hospital, government" in hname_low or hid == "HOSP_DMCH":
-                raw_sec = dists_from_mirpur.get(hnode)
-            elif hward in ("W01", "W02", "W03", "W04"):
-                raw_sec = dists_from_mirpur.get(hnode)
-            elif hward in ("W09", "W10"):
-                raw_sec = dists_from_dmch.get(hnode)
-                if raw_sec is None:
-                    raw_sec = dists_from_dhanmondi.get(hnode)
-            else:
-                raw_sec = dists_from_dhanmondi.get(hnode)
-                if raw_sec is None:
-                    raw_sec = dists_from_mirpur.get(hnode)
 
-            # Check immediate surrounding road flood depth near hospital node
-            in_edges = list(self.G.in_edges(hnode, data=True))
-            out_edges = list(self.G.out_edges(hnode, data=True))
-            adj_depths = [
-                float(road_depths[int(d["road_idx"])]) for _, _, d in (in_edges + out_edges)
-            ]
+            def _best_sec(dist_map: dict[int, float]) -> float | None:
+                vals = [dist_map[n] for n in hnodes if n in dist_map]
+                return min(vals) if vals else None
+
+            # Evaluate primary serving dispatch hub across all hospital campus access gates
+            if "dhaka medical college hospital, government" in hname_low or hid == "HOSP_DMCH":
+                raw_sec = _best_sec(dists_from_mirpur)
+            elif hward in ("W01", "W02", "W03", "W04"):
+                raw_sec = _best_sec(dists_from_mirpur)
+                if raw_sec is None:
+                    raw_sec = _best_sec(dists_from_dhanmondi)
+            elif hward in ("W09", "W10"):
+                raw_sec = _best_sec(dists_from_dmch)
+                if raw_sec is None:
+                    raw_sec = _best_sec(dists_from_dhanmondi)
+            else:
+                raw_sec = _best_sec(dists_from_dhanmondi)
+                if raw_sec is None:
+                    raw_sec = _best_sec(dists_from_dmch)
+
+            # Local flood depth across hospital access roads (minimum across gates determines if campus is cut off)
+            adj_depths = []
+            for hn in hnodes:
+                for _, _, d in list(self.G.in_edges(hn, data=True)) + list(self.G.out_edges(hn, data=True)):
+                    adj_depths.append(float(road_depths[int(d["road_idx"])]))
             local_flood_m = max(adj_depths) if adj_depths else 0.0
 
             if raw_sec is None:

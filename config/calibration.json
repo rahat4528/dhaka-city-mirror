@@ -16,7 +16,7 @@
     },
     "dhanmondi_27": {
       "lat": 23.7565,
-      "lon": 90.3750,
+      "lon": 90.375,
       "radius_m": 440.0,
       "delta_m": -2.4,
       "reason": "30m DEM roof-elevation overestimate along Road 27 stormwater depression"
@@ -40,19 +40,40 @@
   "pump_drainage_boost_mm_hr": 32.0,
   "mobile_pump_boost_per_1000m3h_mm_hr": 32.0,
   "pump_service_radius_m": 540.0,
-  "feeder_primary_substation_pop_share": 0.25,
+  "feeder_primary_substation_pop_share": 0.18,
   "traffic_evening_peak_vc_ratio": 0.85,
-  "traffic_urban_friction_factor": 0.35,
+  "traffic_urban_friction_factor": 0.33,
   "traffic_ambulance_speed_advantage": 1.25,
   "traffic_congestion_spillover_factor": 1.35,
-  "traffic_early_diversion_benefit_factor": 0.58,
+  "traffic_early_diversion_benefit_factor": 0.56,
   "plausible_ranges": {
-    "runoff_coefficient_urban": [0.70, 0.92],
-    "base_drain_capacity_mm_hr": [8.0, 24.0],
-    "d8_flow_fraction_per_step": [0.15, 0.55],
-    "elevation_correction_delta_m": [-3.0, 0.0],
-    "pump_drainage_boost_mm_hr": [20.0, 60.0],
-    "traffic_evening_peak_vc_ratio": [0.65, 1.05],
-    "traffic_congestion_spillover_factor": [1.10, 2.20]
+    "runoff_coefficient_urban": [
+      0.7,
+      0.92
+    ],
+    "base_drain_capacity_mm_hr": [
+      8.0,
+      24.0
+    ],
+    "d8_flow_fraction_per_step": [
+      0.15,
+      0.55
+    ],
+    "elevation_correction_delta_m": [
+      -3.0,
+      0.0
+    ],
+    "pump_drainage_boost_mm_hr": [
+      20.0,
+      60.0
+    ],
+    "traffic_evening_peak_vc_ratio": [
+      0.65,
+      1.05
+    ],
+    "traffic_congestion_spillover_factor": [
+      1.1,
+      2.2
+    ]
   }
 }
